@@ -33,3 +33,16 @@ jobs:
 
       - name: Run Clippy
         run: cargo +stable clippy --locked --all-targets --all-features -- -D warnings
+
+      - name: Install Tarpaulin
+        run: cargo +stable install --locked cargo-tarpaulin --version 0.38.1
+
+      - name: Generate coverage report
+        run: cargo +stable tarpaulin --engine llvm --locked --all-features --all-targets --out Html --output-dir target/coverage
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: tarpaulin-coverage
+          path: target/coverage/tarpaulin-report.html
+          if-no-files-found: error
