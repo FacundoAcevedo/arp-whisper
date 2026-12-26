@@ -23,4 +23,4 @@ pnet = "0.35"
 rust-ini = "0.21"
 
 [dev-dependencies]
-cargo-tarpaulin = "0.38"
+cargo-tarpaulin = "0.39"
